@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inserir Novo Post - Harmonia Massoterapia</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-light sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="logomarca.png" alt="Logomarca Harmonia Massoterapia" height="40">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="empresa.html">Empresa</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contato.html">Contato</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="depoimentos.html">Depoimentos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="blog.html">Blog</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <section class="container my-5">
+        <h1 class="text-center text-primary-custom mb-4">Inserir Novo Post no Blog</h1>
+        <div class="row">
+            <div class="col-md-8 mx-auto">
+                <div class="shadow p-4 bg-light rounded">
+                    <form id="formPost">
+                        <div class="mb-3">
+                            <label for="postTitulo" class="form-label">Título</label>
+                            <input type="text" class="form-control" id="postTitulo" name="titulo" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="postResumo" class="form-label">Resumo do Conteúdo</label>
+                            <textarea class="form-control" id="postResumo" name="conteudo_resumo" rows="5" required></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label for="postLink" class="form-label">Link Completo (opcional)</label>
+                            <input type="url" class="form-control" id="postLink" name="link_completo">
+                        </div>
+                        <div class="mb-3">
+                            <label for="postImagem" class="form-label">URL da Imagem (opcional)</label>
+                            <input type="url" class="form-control" id="postImagem" name="imagem_url">
+                        </div>
+                        <div class="mb-3">
+                            <label for="postAutor" class="form-label">Autor (opcional)</label>
+                            <input type="text" class="form-control" id="postAutor" name="autor">
+                        </div>
+                        <button type="submit" class="btn btn-success me-2">Enviar Post</button>
+                        <a href="blog.html" class="btn btn-outline-secondary">Cancelar</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+    <a href="https://wa.me/5549988881234?text=Olá,%20gostaria%20de%20solicitar%20um%20orçamento%20para%20a%20Massagem%20Relaxante." id="whatsapp-link" target="_blank">
+        <i class="bi bi-whatsapp"></i>
+    </a>
+    <footer class="bg-primary-custom text-white py-4 mt-5">
+        <div class="container text-center">
+            <p>&copy; 2025 Harmonia Massoterapia. Todos os direitos reservados.</p>
+            <p>Desenvolvido por Kauan Silvani</p>
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const form = document.getElementById('formPost');
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(form);
+
+            fetch('back-php/inserir_posts.php', {
+                method: 'POST',
+                body: formData
+            })
+            .then(res => {
+                if (!res.ok) {
+                    throw new Error('Erro na requisição: ' + res.status);
+                }
+                return res.text();
+            })
+            .then(text => {
+                if (text.includes('sucesso')) {
+                    alert('Post enviado com sucesso! Ele aparecerá no blog.');
+                    form.reset();
+                    window.location.href = 'blog.html';
+                } else {
+                    alert('Erro ao enviar: ' + text);
+                }
+            })
+            .catch(err => alert('Erro de conexão: ' + err));
+        });
+    });
+    </script>
+</body>
+</html>

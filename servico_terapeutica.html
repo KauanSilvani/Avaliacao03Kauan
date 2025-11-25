@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Massagem Terapêutica - Harmonia Massoterapia</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-light sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="logomarca.png" alt="Logomarca Harmonia Massoterapia" height="40">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="empresa.html">Empresa</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contato.html">Contato</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="depoimentos.html">Depoimentos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="blog.html">Blog</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="container my-5">
+        <a href="index.html" class="btn btn-outline-primary-custom mb-4"><i class="bi bi-arrow-left"></i> Voltar</a>
+        <div class="row">
+            <div class="col-md-8">
+                <h1 class="text-primary-custom">Massagem Terapêutica</h1>
+                <p class="lead">Técnica voltada para o alívio de dores específicas, utilizando pressão localizada em pontos estratégicos.</p>
+                <div class="row g-4 mb-4">
+                    <div class="col-md-6">
+                        <img src="massagem certa.webp"img-fluid rounded" alt="Massagem Terapêutica">
+                    </div>
+                    <div class="col-md-6">
+                        <img src="msgrt.jfif" class="img-fluid rounded" alt="Massagem Terapêutica 2">
+                    </div>
+                </div>
+
+                <div class="accordion mb-4" id="accordionServicoTerapeutica">
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="headingOne">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                Mais Informações
+                            </button>
+                        </h2>
+                        <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#accordionServicoTerapeutica">
+                            <div class="accordion-body">
+                                <ul class="list-unstyled">
+                                    <li><strong>Tempo de Duração:</strong> Aproximadamente 90 minutos</li>
+                                    <li><strong>Dias de Atendimento:</strong> Segunda a Sexta</li>
+                                    <li><strong>Horários:</strong> 08:00h às 18:00h</li>
+                                    <li><strong>Preço:</strong> R$ 150,00</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ratio ratio-16x9 my-4">
+                    <iframe src="https://youtu.be/nayXKqtYCpA?si=Bf8iugvuxo8CFIdHs" title="YouTube video player" allowfullscreen></iframe>
+                </div>
+
+            </div>
+            <div class="col-md-4">
+                <div class="card p-4 shadow-sm">
+                    <h4 class="text-primary-custom">Solicitar Orçamento</h4>
+                    <p class="mb-3">Preencha o formulário para receber uma proposta personalizada.</p>
+                    <button type="button" class="btn btn-primary-custom w-100" data-bs-toggle="modal" data-bs-target="#orcamentoModal">
+                        Solicitar Orçamento
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="modal fade" id="orcamentoModal" tabindex="-1" aria-labelledby="orcamentoModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="orcamentoModalLabel">Orçamento - Massagem Terapêutica</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="mb-3">
+                            <label for="nomeModal" class="form-label">Nome</label>
+                            <input type="text" class="form-control" id="nomeModal" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="emailModal" class="form-label">E-mail</label>
+                            <input type="email" class="form-control" id="emailModal" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="telefoneModal" class="form-label">Telefone</label>
+                            <input type="tel" class="form-control" id="telefoneModal" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="enderecoModal" class="form-label">Endereço</label>
+                            <input type="text" class="form-control" id="enderecoModal">
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="cidadeModal" class="form-label">Cidade</label>
+                                <input type="text" class="form-control" id="cidadeModal">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="ufModal" class="form-label">UF</label>
+                                <input type="text" class="form-control" id="ufModal" maxlength="2">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="dataDesejadaModal" class="form-label">Data Desejada</label>
+                            <input type="date" class="form-control" id="dataDesejadaModal">
+                        </div>
+                        <div class="mb-3">
+                            <label for="observacoesModal" class="form-label">Observações</label>
+                            <textarea class="form-control" id="observacoesModal" rows="3"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+                    <button type="button" class="btn btn-primary-custom">Enviar Orçamento</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <a href="https://wa.me/5549988682825" id="whatsapp-link" target="_blank">
+        <i class="bi bi-whatsapp"></i>
+    </a>
+
+    <footer class="bg-primary-custom text-white py-4 mt-5">
+        <div class="container text-center">
+            <p>&copy; 2025 Harmonia Massoterapia. Todos os direitos reservados.</p>
+            <p>Desenvolvido por Kauan Silvani</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
