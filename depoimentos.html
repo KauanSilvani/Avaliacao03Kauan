@@ -4,10 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Depoimentos - Harmonia Massoterapia</title>
+
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="style.css">
+
     <style>
         #novoDepoimentoForm {
             display: none;
@@ -16,6 +18,7 @@
             border-radius: 8px;
             background-color: #f8f9fa;
         }
+
         .depoimento-card-custom {
             border: 1px solid #e0e0e0;
             border-radius: 10px;
@@ -26,21 +29,26 @@
             min-height: 140px;
             box-shadow: 0 2px 8px rgba(0,0,0,0.1);
         }
+
+        }
+
         .depoimento-info-box {
             display: flex;
             align-items: center;
             margin-top: 15px;
         }
+
         .depoimento-info-box img {
             width: 80px;
             height: 80px;
             object-fit: cover;
-            margin-right: 15px;
+            margin-right: 0 15px 0 0;
             border: 3px solid #eee;
             border-radius: 50%;
         }
+
         .data-bar {
-            background-color: var(--primary-color, #0d6efd);
+            background-color: var( #0d6efd);
             width: 50px;
             height: 100%;
             position: absolute;
@@ -60,157 +68,165 @@
     </style>
 </head>
 <body>
-    <nav class="navbar navbar-expand-lg navbar-light bg-light sticky-top">
-        <div class="container">
-            <a class="navbar-brand" href="index.html">
-                <img src="logomarca.png" alt="Logomarca Harmonia Massoterapia" height="40">
-            </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
-                    <li class="nav-item"><a class="nav-link" href="empresa.html">Empresa</a></li>
-                    <li class="nav-item"><a class="nav-link" href="contato.html">Contato</a></li>
-                    <li class="nav-item"><a class="nav-link active" href="depoimentos.html">Depoimentos</a></li>
-                    <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
-                </ul>
+
+<nav class="navbar navbar-expand-lg navbar-light bg-light sticky-top">
+    <div class="container">
+        <a class="navbar-brand" href="index.html">
+            <img src="logomarca.png" alt="Logomarca" height="40">
+        </a>
+        <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="empresa.html">Empresa</a></li>
+                <li class="nav-item"><a class="nav-link" href="contato.html">Contato</a></li>
+                <li class="nav-item"><a class="nav-link active" href="depoimentos.html">Depoimentos</a></li>
+                <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<section class="container my-5">
+    <h1 class="text-center text-primary-custom mb-4">O que Nossos Clientes Dizem</h1>
+
+    <div class="text-center mb-5">
+        <button id="btnNovoDepoimento" class="btn btn-primary-custom">
+            Deixe Seu Depoimento
+        </button>
+    </div>
+
+    <div class="row">
+        <div class="col-md-8 mx-auto">
+            <div id="novoDepoimentoForm" class="shadow">
+                <h3 class="text-primary-custom">Compartilhe sua experiência!</h3>
+                <form id="formDepoimento">
+                    <div class="mb-3">
+                        <label class="form-label">Seu Depoimento</label>
+                        <textarea class="form-control" name="texto" rows="5" required></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Seu Nome</label>
+                        <input type="text" class="form-control" name="nome_cliente" required>
+                    </div>
+                    <button class="btn btn-success me-2" type="submit">Enviar Depoimento</button>
+                    <button class="btn btn-outline-secondary" type="button" id="btnCancelar">Cancelar</button>
+                </form>
             </div>
         </div>
-    </nav>
+    </div>
 
-    <section class="container my-5">
-        <h1 class="text-center text-primary-custom mb-4">O que Nossos Clientes Dizem</h1>
-        
-        <div class="text-center mb-5">
-            <button id="btnNovoDepoimento" class="btn btn-primary-custom">
-                <i class="bi bi-chat-heart me-2"></i>Deixe Seu Depoimento
-            </button>
-        </div>
+    <div id="listaDepoimentos" class="row mt-5">
+        <div class="col-md-8 mx-auto"></div>
+    </div>
+</section>
 
+<footer class="bg-primary-custom text-white py-4 mt-5">
+    <div class="container text-center">
+        <p>© 2025 Harmonia Massoterapia. Todos os direitos reservados.</p>
+        <p>Desenvolvido por Kauan Silvani</p>
+    </div>
+</footer>
 
-        <div class="row">
-            <div class="col-md-8 mx-auto">
-                <div id="novoDepoimentoForm" class="shadow">
-                    <h3 class="text-primary-custom">Compartilhe sua experiência!</h3>
-                    <form id="formDepoimento">
-                        <div class="mb-3">
-                            <label for="depoimentoTexto" class="form-label">Seu Depoimento</label>
-                            <textarea class="form-control" id="depoimentoTexto" name="texto" rows="5" required></textarea>
-                        </div>
-                        <div class="mb-3">
-                            <label for="depoimentoNome" class="form-label">Seu Nome</label>
-                            <input type="text" class="form-control" id="depoimentoNome" name="nome_cliente" required>
-                        </div>
-                        <button type="submit" class="btn btn-success me-2">Enviar Depoimento</button>
-                        <button type="button" id="btnCancelar" class="btn btn-outline-secondary">Cancelar</button>
-                    </form>
-                </div>
-            </div>
-        </div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const formContainer = document.getElementById("novoDepoimentoForm");
+    const btnNovo = document.getElementById("btnNovoDepoimento");
+    const btnCancelar = document.getElementById("btnCancelar");
+    const listaDepoimentos = document.querySelector("#listaDepoimentos .mx-auto");
+    const form = document.getElementById("formDepoimento");
 
-        
-        <div id="listaDepoimentos" class="row mt-5">
-            <div class="col-md-8 mx-auto">
-            </div>
-        </div>
-    </section>
+    function carregarDepoimentos() {
+        fetch("back-php/listar_depoimentos.php")
+            .then(r => r.json())
+            .then(data => {
+                listaDepoimentos.innerHTML = "";
 
-    <a href="https://wa.me/5549988881234?text=Olá,%20gostaria%20de%20solicitar%20um%20orçamento%20para%20a%20Massagem%20Relaxante." id="whatsapp-link" target="_blank">
-        <i class="bi bi-whatsapp"></i>
-    </a>
+                if (data.length === 0) {
+                    listaDepoimentos.innerHTML = `<p class="text-center text-muted fs-5">Nenhum depoimento ainda.<br>Seja o primeiro!</p>`;
+                    return;
+                }
 
-    <footer class="bg-primary-custom text-white py-4 mt-5">
-        <div class="container text-center">
-            <p>© 2025 Harmonia Massoterapia. Todos os direitos reservados.</p>
-            <p>Desenvolvido por Kauan Silvani</p>
-        </div>
-    </footer>
+                data.forEach(dep => {
+                    const dataFormatada = new Date(dep.data_depoimento).toLocaleDateString("pt-BR");
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
-    <script>
-    document.addEventListener('DOMContentLoaded', function() {
-        const btnNovo = document.getElementById('btnNovoDepoimento');
-        const btnCancelar = document.getElementById('btnCancelar');
-        const formContainer = document.getElementById('novoDepoimentoForm');
-        const listaDepoimentos = document.getElementById('listaDepoimentos');
-        const form = document.getElementById('formDepoimento');
+                    listaDepoimentos.innerHTML += `
+                        <div class="depoimento-card-custom">
+                            <p class="mb-3">"${dep.texto}"</p>
 
-        function loadDepoimentos() {
-            fetch('back-php/listar_depoimentos.php')
-                .then(res => res.json())
-                .then(data => {
-                    const container = document.querySelector('#listaDepoimentos .mx-auto');
-                    container.innerHTML = '';
-                    if (data.length === 0) {
-                        container.innerHTML = '<p class="text-center text-muted fs-5">Nenhum depoimento ainda.<br>Seja o primeiro a deixar o seu! 😊</p>';
-                        return;
-                    }
-                    data.forEach(dep => {
-                        const dateObj = new Date(dep.data_depoimento);
-                        const dateStr = dateObj.toLocaleDateString('pt-BR');
-
-                        const card = `
-                            <div class="depoimento-card-custom">
-                                <p class="mb-3">"${dep.texto}"</p>
-                                <div class="depoimento-info-box">
-                                    <img src="ftm4.jfif" alt="Foto do cliente">
-                                    <div>
-                                        <h6 class="mb-0">${dep.nome_cliente}</h6>
-                                    </div>
+                            <div class="depoimento-info-box">
+                                <img src="ftm4.jfif" alt="Cliente">
+                                <div>
+                                    <h6 class="mb-0">${dep.nome_cliente}</h6>
                                 </div>
-                                <div class="data-bar">${dateStr}</div>
                             </div>
-                        `;
-                        container.innerHTML += card;
-                    });
-                })
-                .catch(err => {
-                    console.error('Erro ao carregar depoimentos:', err);
-                    container.innerHTML = '<p class="text-danger">Erro ao carregar depoimentos. Verifique o console.</p>';
+
+                            
+                            <div class="d-flex align-items-center position-absolute bottom-0 end-0 me-5 mb-3">
+                                <button class="btn btn-sm btn-outline-primary curtir-btn" data-id="${dep.id}">
+                                    Curtir
+                                </button>
+                                <span class="ms-2 text-muted">Curtidas: <strong>${dep.numero_curtidas || 0}</strong></span>
+                            </div>
+
+                            <div class="data-bar">${dataFormatada}</div>
+                        </div>
+                    `;
                 });
-        }
 
-        function showForm() {
-            listaDepoimentos.style.display = 'none';
-            formContainer.style.display = 'block';
-            btnNovo.style.display = 'none';
-        }
+                document.querySelectorAll(".curtir-btn").forEach(btn => {
+                    btn.addEventListener("click", () => {
+                        const id = btn.dataset.id;
+                        fetch(`back-php/curtir_depoimento.php?id=${id}`)
+                            .then(r => r.text())
+                            .then(resp => {
+                                if (resp.includes("sucesso")) {
+                                    carregarDepoimentos();
+                                } else {
+                                    alert("Erro ao curtir: " + resp);
+                                }
+                            })
+                            .catch(() => alert("Erro de conexão"));
+                    });
+                });
+            });
+    }
 
-        function showList() {
-            listaDepoimentos.style.display = 'flex';
-            formContainer.style.display = 'none';
-            btnNovo.style.display = 'block';
-            loadDepoimentos();
-        }
+    function showForm() {
+        formContainer.style.display = "block";
+        btnNovo.style.display = "none";
+    }
 
-        btnNovo.addEventListener('click', showForm);
-        btnCancelar.addEventListener('click', showList);
+    function showList() {
+        formContainer.style.display = "none";
+        btnNovo.style.display = "block";
+        carregarDepoimentos();
+    }
 
-        form.addEventListener('submit', function(e) {
-            e.preventDefault();
-            const formData = new FormData(form);
+    btnNovo.onclick = showForm;
+    btnCancelar.onclick = showList;
 
-            fetch('back-php/inserir_depoimentos.php', {
-                method: 'POST',
-                body: formData
-            })
-            .then(res => res.text())
-            .then(text => {
-                if (text.includes('sucesso')) {
-                    alert('Depoimento enviado com sucesso! Obrigado ❤️');
+    form.onsubmit = e => {
+        e.preventDefault();
+        const dados = new FormData(form);
+        fetch("back-php/inserir_depoimentos.php", { method: "POST", body: dados })
+            .then(r => r.text())
+            .then(txt => {
+                if (txt.includes("sucesso")) {
+                    alert("Depoimento enviado com sucesso!");
                     form.reset();
                     showList();
                 } else {
-                    alert('Erro ao enviar: ' + text);
+                    alert("Erro: " + txt);
                 }
-            })
-            .catch(err => alert('Erro de conexão: ' + err));
-        });
+            });
+    };
 
-        showList();
-    });
-    </script>
+    carregarDepoimentos();
+});
+</script>
 </body>
 </html>
